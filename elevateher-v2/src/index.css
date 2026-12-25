@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --color-ink: #12172b;
+  --color-ink-soft: #1c2340;
+  --color-paper: #f2f4f3;
+  --color-paper-dim: #e6e9e6;
+  --color-amber: #e8a33d;
+  --color-amber-soft: #f4c680;
+  --color-teal: #2e7d6b;
+  --color-teal-soft: #6fae9d;
+  --color-plum: #6b3f6e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+/* Mobile polish */
+@media (max-width: 640px) {
+  /* 16px inputs stop iPhone Safari from zooming the page when a field is tapped */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+@media (pointer: coarse) {
+  /* comfortable minimum tap size on touch screens */
+  button {
+    min-height: 2.5rem;
+  }
+}
